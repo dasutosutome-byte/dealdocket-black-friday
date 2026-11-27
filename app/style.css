@@ -316,6 +316,17 @@ body {
   color: var(--ink);
 }
 
+.card-also {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--paper-deep);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+
 .card-meta {
   margin: auto 0 0;
   padding-top: 8px;

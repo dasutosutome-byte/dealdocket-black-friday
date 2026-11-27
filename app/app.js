@@ -121,7 +121,8 @@
     if (state.filter === 'under50' && deal.price >= 50) return false;
     if (state.filter === 'true-low' && deal.verdict !== 'True low') return false;
     if (state.q) {
-      var hay = (deal.title + ' ' + deal.store + ' ' + deal.category + ' ' + deal.verdict).toLowerCase();
+      var alsoStores = (deal.alsoAt || []).map(function (a) { return a.store; }).join(' ');
+      var hay = (deal.title + ' ' + deal.store + ' ' + alsoStores + ' ' + deal.category + ' ' + deal.verdict).toLowerCase();
       var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < terms.length; i++) {
         if (hay.indexOf(terms[i]) === -1) return false;
@@ -197,6 +198,17 @@
     ev.textContent = deal.evidence;
     el.appendChild(ev);
 
+    // Same product at another store, so the shopper can compare on the card.
+    if (deal.alsoAt && deal.alsoAt.length) {
+      var also = document.createElement('p');
+      also.className = 'card-also';
+      var bits = deal.alsoAt.map(function (a) {
+        return 'Also at ' + a.store + ' for ' + F.money(a.price);
+      });
+      also.textContent = bits.join(' · ');
+      el.appendChild(also);
+    }
+
     var meta = document.createElement('p');
     meta.className = 'card-meta';
     meta.textContent = 'Checked ' + F.checkedTime(deal.checked) + ' · 27 Nov 2026 · via ' + deal.source;
@@ -239,11 +251,13 @@
   // ---- masthead stats -------------------------------------------------------
   (function stats() {
     var trueLows = deals.filter(function (d) { return d.verdict === 'True low'; }).length;
+    var compared = deals.filter(function (d) { return d.alsoAt && d.alsoAt.length; }).length;
     var totalSaving = deals.reduce(function (sum, d) { return sum + F.saving(d); }, 0);
     var storeCount = stores.length - 1;
     els.stats.innerHTML =
       '<span><strong>' + deals.length + '</strong> deals</span>' +
       '<span><strong>' + trueLows + '</strong> true lows</span>' +
+      '<span><strong>' + compared + '</strong> compared across stores</span>' +
       '<span><strong>' + storeCount + '</strong> stores</span>' +
       '<span><strong>' + F.money(totalSaving) + '</strong> total savings vs usual prices</span>';
   })();
