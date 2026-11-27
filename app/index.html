@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealDocket — Black Friday 2026 deals, hand-checked</title>
+<meta name="description" content="A Black Friday and Cyber Monday 2026 deal finder. Every price hand-checked on 27 Nov 2026, with the source named on every deal and an honest verdict on whether the discount is real.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">D<span class="brand-mark-dot">.</span></span>
+      <div class="brand-text">
+        <h1>DealDocket</h1>
+        <p class="tagline">Black Friday 2026 deals, hand-checked — with an honest verdict on every price.</p>
+      </div>
+    </div>
+    <p class="checked-line">Every price on this page was read and checked by hand on <strong>27 Nov 2026</strong>. Each deal names where its price was seen, and each one carries a verdict: a true low, a strong price, a routine sale, or an inflated anchor price dressed up as a bargain.</p>
+    <div class="masthead-stats" id="mastheadStats" aria-live="polite"></div>
+  </div>
+</header>
+
+<div class="control-bar" role="search">
+  <div class="control-bar-inner">
+    <label class="search-box">
+      <span class="search-label">Search deals</span>
+      <input id="searchInput" type="search" placeholder="Try “OLED”, “AirPods”, “Ninja”…" autocomplete="off">
+    </label>
+    <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+    <div class="select-row">
+      <label class="select-box">
+        <span>Store</span>
+        <select id="storeSelect"></select>
+      </label>
+      <label class="select-box">
+        <span>Show</span>
+        <select id="filterSelect">
+          <option value="all">All deals</option>
+          <option value="40plus">40% off or more</option>
+          <option value="under50">Under $50</option>
+          <option value="true-low">True lows only</option>
+        </select>
+      </label>
+      <label class="select-box">
+        <span>Sort by</span>
+        <select id="sortSelect">
+          <option value="verdict">Verdict first (best deals first)</option>
+          <option value="percent">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="page">
+  <p class="results-line"><span id="resultsCount"></span><span id="resultsContext" class="results-context"></span></p>
+  <section class="grid" id="dealGrid" aria-live="polite"></section>
+  <div class="empty-state" id="emptyState" hidden>
+    <p class="empty-title">No deals match that combination.</p>
+    <p class="empty-body">Try a shorter search, or clear a filter — the docket is full, the net was just cast too narrow.</p>
+    <button type="button" id="resetButton" class="reset-button">Show every deal</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><strong>How to read the verdicts.</strong> <span class="verdict-inline verdict-true-low">True low</span> the lowest price we could find any record of this year. <span class="verdict-inline verdict-strong">Strong price</span> a real, worthwhile discount. <span class="verdict-inline verdict-routine">Routine sale</span> this product sits at or near this price much of the year. <span class="verdict-inline verdict-inflated">Inflated anchor</span> the “was” price is padded, so the percentage flatters the deal — judge it on the dollars, not the percent.</p>
+    <p>Prices were checked on 27 Nov 2026 (UTC) against the source named on each card and can change or sell out during the sale. DealDocket is a static page: it loads nothing from the network and works offline. Store links open the store's own site.</p>
+  </div>
+</footer>
+
+<script src="format.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
