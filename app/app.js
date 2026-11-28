@@ -211,7 +211,7 @@
 
     var meta = document.createElement('p');
     meta.className = 'card-meta';
-    meta.textContent = 'Checked ' + F.checkedTime(deal.checked) + ' · 27 Nov 2026 · via ' + deal.source;
+    meta.textContent = 'Checked ' + F.checkedTime(deal.checked) + ' · 28 Nov 2026 · via ' + deal.source;
     el.appendChild(meta);
 
     var link = document.createElement('a');
